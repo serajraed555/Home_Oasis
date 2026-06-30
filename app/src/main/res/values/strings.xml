@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Home Oasis</string>
+    <string name="a5">لا تترك المساحات الفارغة بلا قيمة</string>
+    <string name="a6">اجعلها مصدرًا للإنتاج والجمال والاستدامة</string>
+    <string name="a3">الطبيعة تبدأ من منزلك</string>
+    <string name="a4">حوّل منزلك إلى واحة خضراء مع تشكيلة متنوعة من النباتات الداخلية والخارجية ومستلزمات العناية بها</string>
+    <string name="a1">حوّل سطحك إلى مساحةٍ منتجة</string>
+    <string name="a2">استغل المساحات غير المستخدمة لزراعة الخضروات والنباتات، وابدأ إنتاج غذائك من منزلك</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="next">next</string>
+</resources>
