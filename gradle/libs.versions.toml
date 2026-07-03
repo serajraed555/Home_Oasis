@@ -12,6 +12,7 @@ multidex = "2.0.1"
 navigationUi = "2.7.7"
 viewpager = "1.0.0"
 viewpager2 = "1.0.0"
+googleGenai = "1.60.0"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }

@@ -3,4 +3,15 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="green">#4CAF50</color>
+    <color name="primary_green">#2D5A27</color> <!-- أخضر غامق ملكي -->
+    <color name="accent_green">#A8E063</color> <!-- أخضر فاتح حيوي -->
+    <color name="text_main">#1B3022</color> <!-- لون نص غامق جداً -->
+    <color name="text_sub">#566E5A</color> <!-- لون نص رمادي مخضر -->
+    <color name="bg_main">#F9FFF9</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="border_color">#F0F0F0</color>
+    <color name="search_bg">#FFFFFF</color>
+    <color name="chip_bg_unselected">#F5F5F5</color>
+    <color name="grey_light">#EEEEEE</color>
+    <color name="grey_dark">#616161</color>
 </resources>

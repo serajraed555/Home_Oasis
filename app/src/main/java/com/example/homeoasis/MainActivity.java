@@ -24,14 +24,8 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.next.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, HomeDashboard.class);
+            Intent intent = new Intent(MainActivity.this, PlantDoctor.class);
             startActivity(intent);
         });
-
-        ViewPager2 viewPager2 = findViewById(R.id.view_pager2);
-        CircleIndicator3 indicator = findViewById(R.id.indicator);
-
-        // Link ViewPager2 with CircleIndicator3
-        indicator.setViewPager(viewPager2);
     }
 }

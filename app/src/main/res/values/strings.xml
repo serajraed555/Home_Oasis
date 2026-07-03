@@ -8,4 +8,23 @@
     <string name="a2">استغل المساحات غير المستخدمة لزراعة الخضروات والنباتات، وابدأ إنتاج غذائك من منزلك</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="next">next</string>
+    <string name="result_will_appear_here">Result will appear here...</string>
+    <string name="analysis_result">Analysis Result</string>
+    <string name="choose_image">التقاط صورة للورقة المصابة</string>
+    <string name="analyze_plant">بدء تحليل الإصابة بالذكاء الاصطناعي</string>
+    <string name="plant_analyzer">طبيب النباتات الذكي</string>
+    <string name="search_hint">ابحث عن نبتة</string>
+    <string name="all_plants">الكل</string>
+    <string name="summer_crops">محاصيل صيفية</string>
+    <string name="winter_crops">محاصيل شتوية</string>
+    <string name="spring_crops">محاصيل ربيعية</string>
+    <string name="guide">الدليل</string>
+    <string name="plant_medicine">طبيب النباتات</string>
+    <string name="home">الرئيسية</string>
+    <string name="plant_name_placeholder">اسم النبتة</string>
+    <string name="season_placeholder">الموسم: %s</string>
+    <string name="harvest_period_placeholder">فترة الحصاد: %s</string>
+    <string name="watering_info_placeholder">الري: %s</string>
+    <string name="soil_type_placeholder">التربة: %s</string>
+
 </resources>

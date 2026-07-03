@@ -48,12 +48,13 @@ dependencies {
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     // مكتبة Gemini الرسمية لأندرويد
-    implementation "com.google.ai.client.generativeai:generativeai:0.9.0"
 
     // لتسهيل التعامل مع الـ Futures والعمليات في الخلفية في الجافا
     implementation "com.google.guava:guava:31.1-android"
     implementation libs.multidex
     implementation libs.navigation.fragment
     implementation libs.navigation.ui
+
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 
 }
