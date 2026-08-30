@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/navigation_guide"
-        android:icon="@android:drawable/ic_menu_gallery"
-        android:title="@string/guide" />
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/ic_nav_home"
+        android:title="@string/home" />
     <item
         android:id="@+id/navigation_plant_medicine"
-        android:icon="@android:drawable/ic_menu_compass"
+        android:icon="@drawable/ic_nav_doctor"
         android:title="@string/plant_medicine" />
     <item
-        android:id="@+id/navigation_home"
-        android:icon="@android:drawable/ic_menu_send"
-        android:title="@string/home" />
+        android:id="@+id/navigation_guide"
+        android:icon="@drawable/ic_nav_guide"
+        android:title="@string/guide" />
 </menu>

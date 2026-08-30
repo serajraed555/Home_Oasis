@@ -1,8 +1,18 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.HomeOasis" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Primary Brand Colors -->
+        <item name="colorPrimary">@color/primary_green</item>
+        <item name="colorSecondary">@color/accent_green</item>
+
+        <!-- Background & Surface -->
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="android:colorBackground">@color/bg_main</item>
+
+        <!-- Text Colors -->
+        <item name="colorOnBackground">@color/text_main</item>
+        <item name="colorOnSurface">@color/text_main</item>
     </style>
 
     <style name="Theme.HomeOasis" parent="Base.Theme.HomeOasis" />

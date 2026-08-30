@@ -26,5 +26,116 @@
     <string name="harvest_period_placeholder">فترة الحصاد: %s</string>
     <string name="watering_info_placeholder">الري: %s</string>
     <string name="soil_type_placeholder">التربة: %s</string>
+    <string name="sun_needs_placeholder">احتياجات الشمس: %s</string>
+    <string name="plant_description">عن النبتة</string>
+    <string name="care_details">تفاصيل العناية</string>
+    <string name="plant_details">تفاصيل النبتة</string>
+    <string name="planting_method">طريقة الزراعة</string>
+
+    <!-- Onboarding -->
+    <string name="start_now">ابدأ الآن</string>
+    <string name="next_btn">التالي</string>
+
+    <!-- UI Labels & Messages -->
+    <string name="my_garden_title">حديقتي (المزروعات الحالية)</string>
+    <string name="quick_services">الخدمات السريعة</string>
+    <string name="tip_of_the_day">نصيحة اليوم</string>
+    <string name="garden_summary_format">لديك %d نباتات في حديقتك 🌿</string>
+    <string name="added_to_garden">تمت الإضافة لـ حديقتي! 🌿</string>
+    <string name="add_to_garden">أضف إلى الحديقة 🌿</string>
+    <string name="already_in_garden">هذه النبتة موجودة بالفعل في حديقتك! 🌿</string>
+    <string name="water_now">تم الري ✅</string>
+    <string name="watered_success">تم تسجيل الري بنجاح! 💧</string>
+    <string name="watered_thanks">شكراً لك! ارتويت الآن 💧✨</string>
+    <string name="next_watering_label">الري القادم: %s</string>
+    <string name="plant_pulse">نبض النبتة: %d%% ❤️</string>
+    <string name="delete_plant">حذف النبتة</string>
+    <string name="delete_confirm_msg">هل أنت متأكد من حذف %s من حديقتك؟</string>
+    <string name="delete_btn">حذف</string>
+    <string name="cancel_btn">إلغاء</string>
+    <string name="months_range_format">من شهر %1$d إلى %2$d</string>
+    <string name="planting_months_label">أشهر الزراعة</string>
+
+    <!-- Seasons & Warnings -->
+    <string name="out_of_season_title">خارج موسم الزراعة! ⚠️</string>
+    <string name="out_of_season_msg">هذا الوقت (شهر %1$d) ليس الموسم المثالي لزراعة %2$s. هل ترغب في المحاولة على أي حال؟ قد لا تنمو النبتة بشكل جيد.</string>
+    <string name="yes_try">نعم، سأحاول</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">صباح الخير، يا مزارعنا النشيط! ☀️</string>
+    <string name="greeting_afternoon">طاب يومك، كيف حال واحتك اليوم؟ 🌿</string>
+    <string name="greeting_evening">مساء الخير، هل نباتاتك مستعدة للنوم؟ ✨</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">تذكير الري</string>
+    <string name="notification_title">حان موعد الري! 💧</string>
+    <string name="notification_text">نبتة %s تحتاج للماء الآن.</string>
+
+    <!-- Permissions -->
+    <string name="permission_granted_msg">شكراً لك! ستحصل على تنبيهات الري الآن 🌿</string>
+    <string name="permission_denied_msg">قد لا تعمل بعض الميزات (مثل الإشعارات والكاميرا) بدون الأذونات</string>
+
+    <!-- Plant Voice Messages -->
+    <string name="voice_fresh">"أنا أشعر بالانتعاش، شكراً لك! ✨"</string>
+    <string name="voice_good">"يومي جميل، لا تنسَ موعد ريي القادم 🌿"</string>
+    <string name="voice_thirsty">"بدأت أشعر بالعطش، هل من ماء؟ 💧"</string>
+    <string name="voice_danger">"أرجوك أنقذني.. أنا أذبل! 🥀"</string>
+
+    <!-- Time Formatting -->
+    <string name="in_days">بعد %d يوم</string>
+    <string name="in_hours_minutes">بعد %1$d ساعة و %2$d دقيقة</string>
+    <string name="watering_late">متأخر! يحتاج للري فوراً ⚠️</string>
+
+    <!-- Plant Doctor -->
+    <string name="capture_success">تم التقاط الصورة بنجاح. اضغط على تحليل لبدء الفحص.</string>
+    <string name="camera_error_msg">تعذر فتح الكاميرا: %s</string>
+    <string name="capture_first">يرجى التقاط صورة للنبتة أولاً</string>
+    <string name="analyzing_msg">جاري تحليل النبتة... يرجى الانتظار</string>
+    <string name="analysis_error_msg">حدث خطأ أثناء التحليل: %s</string>
+    <string name="not_a_plant">❌ ليست نبات</string>
+    <string name="plant_name_result">🌱 اسم النبات: %s</string>
+    <string name="health_result">🩺 الحالة الصحية: %s</string>
+    <string name="disease_result">🦠 المرض: %s</string>
+    <string name="treatment_result">💊 العلاج المقترح: %s</string>
+    <string name="parse_error_msg">❌ خطأ في القراءة: %s</string>
+    <string name="ai_disclaimer_title">تنبيه المسؤولية ⚖️</string>
+    <string name="ai_disclaimer_msg">هذا التشخيص يتم عبر تقنيات الذكاء الاصطناعي لأغراض إرشادية فقط. قد لا تكون النتائج دقيقة تماماً، لذا يفضل استشارة خبير زراعي في الحالات الحرجة.</string>
+    <string name="understand_btn">فهمت ذلك</string>
+
+    <!-- Authentication -->
+    <string name="auth_title">مرحباً بك في واحة المنزل</string>
+    <string name="auth_subtitle">سجل دخولك لتبدأ رحلتك الزراعية</string>
+    <string name="email_hint">البريد الإلكتروني</string>
+    <string name="password_hint">كلمة المرور</string>
+    <string name="login_btn">تسجيل الدخول</string>
+    <string name="register_prompt">ليس لديك حساب؟ إنشاء حساب جديد</string>
+    <string name="guest_btn">الدخول كزائر</string>
+    <string name="error_empty_fields">يرجى ملء جميع الحقول</string>
+    <string name="auth_failed">فشلت العملية: %s</string>
+    <string name="register_success">تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.</string>
+    <string name="login_success">مرحباً بك مرة أخرى!</string>
+    <string name="guest_success">أنت الآن تتصفح كزائر</string>
+    <string name="register_btn">إنشاء حساب جديد</string>
+    <string name="login_prompt">لديك حساب بالفعل؟ تسجيل الدخول</string>
+    <string name="or_text">أو</string>
+    <string name="offline_btn">المتابعة بدون إنترنت (أوفلاين)</string>
+    <string name="offline_mode_msg">أنت الآن في وضع الأوفلاين. بعض الميزات مثل طبيب النباتات لن تعمل، ولكن يمكنك تصفح حديقتك ودليل النباتات بكل حب! 🌿✨</string>
+    <string name="no_internet_ai">عذراً يا صديقي المزارع، يبدو أنك لست متصلاً بالإنترنت حالياً. طبيب النباتات يحتاج للاتصال بالشبكة ليفحص نبتتك بدقة. حاول لاحقاً! 📡🌱</string>
+    <string name="welcome_guest_msg">مرحباً بك أيها الزائر العزيز في واحة المنزل! 🌿✨</string>
+
+
+    <!-- Tips -->
+    <string name="tip_1">تأكد من ري نباتاتك في الصباح الباكر أو عند المساء لتجنب تبخر المياه بسرعة.</string>
+    <string name="tip_2">النباتات تحتاج إلى ضوء الشمس، لكن احذر من الشمس الحارقة التي قد تحرق الأوراق.</string>
+    <string name="tip_3">استخدم سماداً عضوياً مرة كل شهر لتحسين نمو نباتاتك بشكل طبيعي.</string>
+    <string name="tip_4">تحقق دائماً من رطوبة التربة بإصبعك قبل الري؛ إذا كانت جافة فقم بالري.</string>
+    <string name="tip_5">تنظيف أوراق النباتات من الغبار يساعدها على التنفس والنمو بشكل أفضل.</string>
+    <string name="tip_6">تخلص من الأوراق الصفراء أو الميتة فوراً لتحفيز النبتة على إنتاج نمو جديد.</string>
+    <string name="tip_7">الري الزائد هو السبب الأول لموت النباتات المنزلية؛ تأكد من وجود تصريف جيد للماء.</string>
+    <string name="tip_8">تحدث إلى نباتاتك! الدراسات تشير إلى أن العناية والاهتمام يزيدان من صحة النبات.</string>
+    <string name="tip_9">غيّر مكان النبتة إذا لاحظت ميلانها نحو الضوء؛ هي تبحث عن مصدر الشمس.</string>
+    <string name="tip_10">في الشتاء، تحتاج النباتات إلى كميات أقل من الماء مقارنة بفصل الصيف.</string>
+
+
 
 </resources>
