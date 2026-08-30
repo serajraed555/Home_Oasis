@@ -3,21 +3,19 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/onboarding_bg">
+    android:background="@color/bg_main">
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/view_pager_onboarding"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/bottom_container"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="match_parent" />
 
+    <!-- الطبقة السفلية للأزرار والمؤشر فوق المحتوى -->
     <LinearLayout
-        android:id="@+id/bottom_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp"
+        android:padding="32dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <me.relex.circleindicator.CircleIndicator3
@@ -31,12 +29,12 @@
             android:id="@+id/btn_next_onboarding"
             android:layout_width="match_parent"
             android:layout_height="65dp"
-            android:text="@string/next"
+            android:text="@string/start_now"
             android:textAllCaps="false"
-            android:textSize="18sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             app:backgroundTint="@color/primary_green"
-            app:cornerRadius="20dp"
+            app:cornerRadius="32dp"
             app:elevation="8dp" />
 
     </LinearLayout>

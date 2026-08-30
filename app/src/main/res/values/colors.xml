@@ -1,17 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <!-- Core Palette -->
+    <color name="pure_black">#FF000000</color>
+    <color name="pure_white">#FFFFFFFF</color>
+
+    <!-- Premium Nature Theme -->
+    <color name="green_dark">#2E7D32</color>
+    <color name="green_main">#4CAF50</color>
+    <color name="green_soft">#F1F8E9</color>
+    <color name="border_green">#C8E6C9</color>
+
+    <!-- UI Accents -->
+    <color name="glass_white">#B3FFFFFF</color>
+    <color name="text_muted">#757575</color>
+    <color name="amber_icon">#FFB300</color>
+    <color name="blue_icon">#039BE5</color>
+    <color name="red_icon">#E53935</color>
+
+    <!-- Standards -->
     <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
     <color name="green">#4CAF50</color>
-    <color name="primary_green">#2D5A27</color> <!-- أخضر غامق ملكي -->
-    <color name="accent_green">#A8E063</color> <!-- أخضر فاتح حيوي -->
-    <color name="text_main">#1B3022</color> <!-- لون نص غامق جداً -->
-    <color name="text_sub">#566E5A</color> <!-- لون نص رمادي مخضر -->
-    <color name="bg_main">#F9FFF9</color>
+
+    <!-- Aliases for existing code consistency -->
+    <color name="primary_green">@color/green_dark</color>
+    <color name="accent_green">@color/green_main</color>
+    <color name="bg_main">@color/green_soft</color>
     <color name="card_bg">#FFFFFF</color>
-    <color name="border_color">#F0F0F0</color>
+    <color name="text_main">#1B3022</color>
+    <color name="text_sub">#566E5A</color>
+    <color name="border_color">@color/border_green</color>
     <color name="search_bg">#FFFFFF</color>
-    <color name="chip_bg_unselected">#F5F5F5</color>
-    <color name="grey_light">#EEEEEE</color>
-    <color name="grey_dark">#616161</color>
+    <color name="chip_bg_unselected">#E8F5E9</color>
 </resources>

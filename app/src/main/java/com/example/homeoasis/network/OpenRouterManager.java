@@ -1,11 +1,10 @@
-package com.example.homeoasis;
+package com.example.homeoasis.network;
 
+import android.content.Context;
 import android.graphics.Bitmap;
-
+import com.example.homeoasis.R;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
-
 import java.io.ByteArrayOutputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -13,46 +12,38 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 public class OpenRouterManager {
-
     private static final String API_KEY = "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";
 
-    public String analyzePlant(Bitmap bitmap) {
+    public String analyzePlant(Context context, Bitmap bitmap) {
         try {
             String base64Image = bitmapToBase64(bitmap);
-
             JSONObject message = new JSONObject();
             message.put("role", "user");
-
             JSONObject content = new JSONObject();
             content.put("type", "text");
-            content.put("text",
-                    "أنت خبير محترف في تشخيص أمراض النباتات. حلل الصورة المرفقة بدقة وأجبني بصيغة JSON فقط (بدون ماركداون أو كلمات إضافية خارج الأقواس).\n" +
-                            "إذا لم تكن الصورة لنبات، اجعل قيمة isPlant تساوي false.\n" +
-                            "إذا كانت نباتاً، املأ البيانات باللغة العربية الفصحى وبشكل مفصل، ولا تستخدم كلمة Unknown أبداً بل اكتب تقديرك الذكي للحالة.\n" +
-                            "البنية المطلوبة للـ JSON:\n" +
-                            "{\n" +
-                            "  \"isPlant\": true أو false,\n" +
-                            "  \"plantName\": \"اسم النبتة المكتشفة\",\n" +
-                            "  \"health\": \"وصف دقيق ومختصر لصحتها العامة (مثل: ممتازة، تعاني من ذبول، نقص إضاءة)\",\n" +
-                            "  \"disease\": \"اسم المرض أو المشكلة المكتشفة (أو 'سليمة وخالية من الأمراض')\",\n" +
-                            "  \"treatment\": \"نصائح تفصيلية للعناية بها أو طرق العلاج المقترحة\"\n" +
-                            "}"
-            );
+            content.put("text", "أنت خبير محترف في تشخيص أمراض النباتات. حلل الصورة المرفقة بدقة وأجبني بصيغة JSON فقط (بدون ماركداون أو كلمات إضافية خارج الأقواس).\n" +
+                    "إذا لم تكن الصورة لنبات، اجعل قيمة isPlant تساوي false.\n" +
+                    "إذا كانت نباتاً، املأ البيانات باللغة العربية الفصحى وبشكل مفصل، ولا تستخدم كلمة Unknown أبداً بل اكتب تقديرك الذكي للحالة.\n" +
+                    "البنية المطلوبة للـ JSON:\n" +
+                    "{\n" +
+                    "  \"isPlant\": true أو false,\n" +
+                    "  \"plantName\": \"اسم النبتة المكتشفة\",\n" +
+                    "  \"health\": \"وصف دقيق ومختصر لصحتها العامة (مثل: ممتازة، تعاني من ذبول، نقص إضاءة)\",\n" +
+                    "  \"disease\": \"اسم المرض أو المشكلة المكتشفة (أو 'سليمة وخالية من الأمراض')\",\n" +
+                    "  \"treatment\": \"نصائح تفصيلية للعناية بها أو طرق العلاج المقترحة\"\n" +
+                    "}");
 
             JSONObject image = new JSONObject();
             image.put("type", "image_url");
-
             JSONObject imageUrlObj = new JSONObject();
             imageUrlObj.put("url", "data:image/jpeg;base64," + base64Image);
             image.put("image_url", imageUrlObj);
 
-            // استخدام JSONArray بدلاً من مصفوفة جافا عادية
             JSONArray contentArray = new JSONArray();
             contentArray.put(content);
             contentArray.put(image);
             message.put("content", contentArray);
 
-            // استخدام JSONArray للرسائل أيضاً
             JSONArray messagesArray = new JSONArray();
             messagesArray.put(message);
 
@@ -62,7 +53,6 @@ public class OpenRouterManager {
 
             URL url = new URL("https://openrouter.ai/api/v1/chat/completions");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-
             conn.setRequestMethod("POST");
             conn.setRequestProperty("Authorization", "Bearer " + API_KEY);
             conn.setRequestProperty("Content-Type", "application/json");
@@ -73,14 +63,12 @@ public class OpenRouterManager {
             os.flush();
             os.close();
 
-            // قراءة الرد في حال النجاح أو الفشل لمعرفة السبب الدقيق
             int status = conn.getResponseCode();
             InputStreamReader reader;
             if (status >= 200 && status < 300) {
                 reader = new InputStreamReader(conn.getInputStream());
             } else {
                 reader = new InputStreamReader(conn.getErrorStream());
-                // إذا رجع السيرفر خطأ (مثلاً 401 بسبب الكي)، سيطبع السبب هنا
             }
 
             StringBuilder response = new StringBuilder();
@@ -91,26 +79,22 @@ public class OpenRouterManager {
             reader.close();
 
             if (status != 200) {
-                return "Server Error: " + response.toString();
+                return context.getString(R.string.no_internet_ai);
             }
 
             JSONObject json = new JSONObject(response.toString());
-            String text = json
-                    .getJSONArray("choices")
-                    .getJSONObject(0)
-                    .getJSONObject("message")
-                    .getString("content");
+            String text = json.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content");
+            return parseResponse(context, text);
 
-            return parseResponse(text);
-
+        } catch (java.net.UnknownHostException | java.net.ConnectException e) {
+            return context.getString(R.string.no_internet_ai);
         } catch (Exception e) {
-            return "Error: " + e.getMessage();
+            return context.getString(R.string.parse_error_msg, e.getMessage());
         }
     }
 
-    private String parseResponse(String text) {
+    private String parseResponse(Context context, String text) {
         try {
-            // 1. تنظيف النص من علامات الماركداون إذا كانت موجودة
             if (text.contains("```json")) {
                 text = text.substring(text.indexOf("```json") + 7);
                 text = text.substring(0, text.lastIndexOf("```"));
@@ -118,23 +102,16 @@ public class OpenRouterManager {
                 text = text.substring(text.indexOf("```") + 3);
                 text = text.substring(0, text.lastIndexOf("```"));
             }
-            text = text.trim(); // إزالة الفراغات الزائدة
-
-            // 2. تحويل النص النظيف إلى JSON
+            text = text.trim();
             JSONObject json = new JSONObject(text);
-
-            if (!json.getBoolean("isPlant")) {
-                return "❌ ليست نبات";
-            }
-
-            return "🌱 اسم النبات: " + json.getString("plantName") + "\n" +
-                    "🩺 الحالة الصحية: " + json.getString("health") + "\n" +
-                    "🦠 المرض: " + json.getString("disease") + "\n" +
-                    "💊 العلاج المقترح: " + json.getString("treatment");
-
+            if (!json.getBoolean("isPlant")) return context.getString(R.string.not_a_plant);
+            
+            return context.getString(R.string.plant_name_result, json.getString("plantName")) + "\n" +
+                   context.getString(R.string.health_result, json.getString("health")) + "\n" +
+                   context.getString(R.string.disease_result, json.getString("disease")) + "\n" +
+                   context.getString(R.string.treatment_result, json.getString("treatment"));
         } catch (Exception e) {
-            // في حال استمر الخطأ، سيطبع لك تفاصيل المشكلة بدقة بدلاً من الرسالة العامة
-            return "❌ خطأ في القراءة: " + e.getMessage();
+            return context.getString(R.string.parse_error_msg, e.getMessage());
         }
     }
 
