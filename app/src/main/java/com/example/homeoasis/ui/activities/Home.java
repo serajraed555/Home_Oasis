@@ -8,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager2.widget.ViewPager2;
 import com.example.homeoasis.R;
 import com.example.homeoasis.ui.adapters.ViewPagerAdapter;
-import com.google.firebase.auth.FirebaseAuth;
 import java.util.ArrayList;
 import java.util.List;
 import me.relex.circleindicator.CircleIndicator3;
@@ -24,11 +23,7 @@ public class Home extends AppCompatActivity {
         
         SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
         if (prefs.getBoolean("onboarding_finished", false)) {
-            if (FirebaseAuth.getInstance().getCurrentUser() != null || prefs.getBoolean("is_guest", false)) {
-                startActivity(new Intent(this, HomeDashboard.class));
-            } else {
                 startActivity(new Intent(this, AuthActivity.class));
-            }
             finish();
             return;
         }
