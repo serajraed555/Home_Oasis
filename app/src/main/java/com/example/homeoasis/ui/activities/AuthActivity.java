@@ -148,9 +148,17 @@ public class AuthActivity extends AppCompatActivity {
     private void handleAuthError(Exception exception) {
         if (exception instanceof com.google.firebase.FirebaseNetworkException) {
             Toast.makeText(this, getString(R.string.no_internet_ai), Toast.LENGTH_LONG).show();
+        } else if (exception instanceof com.google.firebase.auth.FirebaseAuthInvalidUserException) {
+            Toast.makeText(this, getString(R.string.error_user_not_found), Toast.LENGTH_LONG).show();
+        } else if (exception instanceof com.google.firebase.auth.FirebaseAuthInvalidCredentialsException) {
+            Toast.makeText(this, getString(R.string.error_wrong_password), Toast.LENGTH_LONG).show();
+        } else if (exception instanceof com.google.firebase.auth.FirebaseAuthUserCollisionException) {
+            Toast.makeText(this, getString(R.string.error_email_exists), Toast.LENGTH_LONG).show();
+        } else if (exception instanceof com.google.firebase.auth.FirebaseAuthWeakPasswordException) {
+            Toast.makeText(this, getString(R.string.error_weak_password), Toast.LENGTH_LONG).show();
         } else {
-            String error = exception != null ? exception.getMessage() : "Unknown error";
-            Toast.makeText(this, getString(R.string.auth_failed, error), Toast.LENGTH_LONG).show();
+            // رسالة الاعتذار العامة
+            Toast.makeText(this, getString(R.string.auth_apology), Toast.LENGTH_LONG).show();
         }
     }
 
