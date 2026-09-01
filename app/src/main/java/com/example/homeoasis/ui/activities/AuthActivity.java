@@ -11,13 +11,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.homeoasis.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserProfileChangeRequest;
 
 public class AuthActivity extends AppCompatActivity {
 
     private FirebaseAuth mAuth;
-    private EditText etEmail, etPassword;
+    private EditText etEmail, etPassword, etName;
     private MaterialButton btnSubmit, btnGuest;
-    private TextView btnModeLogin, btnModeRegister, tvForgotPassword;
+    private TextView btnModeLogin, btnModeRegister, tvForgotPassword, tvNameLabel, tvEmailLabel;
     private ProgressBar progressBar;
     private boolean isLoginMode = true;
 
@@ -31,13 +33,18 @@ public class AuthActivity extends AppCompatActivity {
             return;
         }
 
+        setContentView(R.layout.activity_auth);
+
         etEmail = findViewById(R.id.et_email);
         etPassword = findViewById(R.id.et_password);
+        etName = findViewById(R.id.et_name);
         btnSubmit = findViewById(R.id.btn_login);
         btnGuest = findViewById(R.id.btn_guest);
         btnModeLogin = findViewById(R.id.btn_mode_login);
         btnModeRegister = findViewById(R.id.btn_mode_register);
         tvForgotPassword = findViewById(R.id.tv_forgot_password);
+        tvNameLabel = findViewById(R.id.tv_name_label);
+        tvEmailLabel = findViewById(R.id.tv_email_label);
         progressBar = findViewById(R.id.auth_progress);
 
         btnSubmit.setOnClickListener(v -> handleAuth());
@@ -65,6 +72,9 @@ public class AuthActivity extends AppCompatActivity {
             btnSubmit.setText(R.string.login_btn);
             btnGuest.setVisibility(View.VISIBLE);
             tvForgotPassword.setVisibility(View.VISIBLE);
+            etName.setVisibility(View.GONE);
+            tvNameLabel.setVisibility(View.GONE);
+            tvEmailLabel.setVisibility(View.VISIBLE);
         } else {
             btnModeRegister.setBackgroundResource(R.drawable.bg_btn_primary);
             btnModeRegister.setTextColor(android.graphics.Color.WHITE);
@@ -73,12 +83,16 @@ public class AuthActivity extends AppCompatActivity {
             btnSubmit.setText(R.string.register_btn);
             btnGuest.setVisibility(View.GONE);
             tvForgotPassword.setVisibility(View.GONE);
+            etName.setVisibility(View.VISIBLE);
+            tvNameLabel.setVisibility(View.VISIBLE);
+            tvEmailLabel.setVisibility(View.VISIBLE);
         }
     }
 
     private void handleAuth() {
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
+        String name = etName.getText().toString().trim();
 
         if (email.isEmpty()) {
             Toast.makeText(this, R.string.error_empty_fields, Toast.LENGTH_SHORT).show();
@@ -87,6 +101,11 @@ public class AuthActivity extends AppCompatActivity {
 
         if (password.isEmpty()) {
             Toast.makeText(this, "يرجى إدخال كلمة المرور", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        if (!isLoginMode && name.isEmpty()) {
+            Toast.makeText(this, "يرجى إدخال اسمك الكامل", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -99,22 +118,39 @@ public class AuthActivity extends AppCompatActivity {
                             goToDashboard();
                         } else {
                             showLoading(false);
+                            handleAuthError(task.getException());
                         }
                     });
         } else {
             mAuth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(this, task -> {
                         if (task.isSuccessful()) {
+                            FirebaseUser user = mAuth.getCurrentUser();
+                            if (user != null) {
+                                UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
+                                        .setDisplayName(name)
+                                        .build();
+                                user.updateProfile(profileUpdates).addOnCompleteListener(updateTask -> {
                                     Toast.makeText(this, R.string.register_success, Toast.LENGTH_LONG).show();
                                     isLoginMode = true;
                                     updateUI();
                                     showLoading(false);
+                                });
+                            }
                         } else {
                             showLoading(false);
-                            String error = task.getException() != null ? task.getException().getMessage() : "Unknown error";
-                            Toast.makeText(this, getString(R.string.auth_failed, error), Toast.LENGTH_LONG).show();
+                            handleAuthError(task.getException());
                         }
                     });
+        }
+    }
+
+    private void handleAuthError(Exception exception) {
+        if (exception instanceof com.google.firebase.FirebaseNetworkException) {
+            Toast.makeText(this, getString(R.string.no_internet_ai), Toast.LENGTH_LONG).show();
+        } else {
+            String error = exception != null ? exception.getMessage() : "Unknown error";
+            Toast.makeText(this, getString(R.string.auth_failed, error), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -145,7 +181,6 @@ public class AuthActivity extends AppCompatActivity {
                         Toast.makeText(this, R.string.welcome_guest_msg, Toast.LENGTH_LONG).show();
                         goToDashboard();
                     } else {
-                        // في حال فشل الفايربيس (مثلاً لا يوجد إنترنت)، نسمح له بالدخول كزائر أوفلاين
                         showLoading(false);
                         Toast.makeText(this, getString(R.string.no_internet_ai), Toast.LENGTH_SHORT).show();
                         Toast.makeText(this, R.string.welcome_guest_msg, Toast.LENGTH_LONG).show();
@@ -154,16 +189,13 @@ public class AuthActivity extends AppCompatActivity {
                 });
     }
 
-    private boolean isAddedToDashboardAlready() {
-        return false; // placeholder
-    }
-
     private void showLoading(boolean show) {
         progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
         btnSubmit.setEnabled(!show);
         btnGuest.setEnabled(!show);
         etEmail.setEnabled(!show);
         etPassword.setEnabled(!show);
+        etName.setEnabled(!show);
     }
 
     private void goToDashboard() {
