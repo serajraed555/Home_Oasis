@@ -20,12 +20,15 @@ public interface PlantDao {
     @Delete
     void delete(MyPlant plant);
 
-    @Query("SELECT * FROM my_plants ORDER BY datePlanted DESC")
-    List<MyPlant> getAllMyPlants();
+    @Query("SELECT * FROM my_plants WHERE userId = :userId ORDER BY datePlanted DESC")
+    List<MyPlant> getAllMyPlants(String userId);
+
+    @Query("SELECT * FROM my_plants")
+    List<MyPlant> getAllPlantsEver();
 
     @Query("SELECT * FROM my_plants WHERE id = :id")
     MyPlant getPlantById(int id);
 
-    @Query("SELECT * FROM my_plants WHERE name = :name LIMIT 1")
-    MyPlant getPlantByName(String name);
+    @Query("SELECT * FROM my_plants WHERE name = :name AND userId = :userId LIMIT 1")
+    MyPlant getPlantByName(String name, String userId);
 }

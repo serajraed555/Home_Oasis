@@ -8,6 +8,7 @@ public class MyPlant {
     @PrimaryKey(autoGenerate = true)
     private int id;
     
+    private String userId; // معرف المستخدم لضمان خصوصية البيانات لكل حساب
     private String name;
     private String category;
     private long datePlanted;
@@ -15,7 +16,8 @@ public class MyPlant {
     private int wateringIntervalDays;
     private int imageResId;
 
-    public MyPlant(String name, String category, int wateringIntervalDays, int imageResId) {
+    public MyPlant(String userId, String name, String category, int wateringIntervalDays, int imageResId) {
+        this.userId = userId;
         this.name = name;
         this.category = category;
         this.wateringIntervalDays = wateringIntervalDays;
@@ -26,6 +28,9 @@ public class MyPlant {
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
+    
+    public String getUserId() { return userId; }
+    public void setUserId(String userId) { this.userId = userId; }
     
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }

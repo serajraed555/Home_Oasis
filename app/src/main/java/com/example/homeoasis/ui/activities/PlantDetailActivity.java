@@ -82,9 +82,12 @@ public class PlantDetailActivity extends AppCompatActivity {
         findViewById(R.id.btn_add_to_garden).setEnabled(false);
         new Thread(() -> {
             try {
+                com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+                String userId = (user != null) ? user.getUid() : "GUEST_USER";
+
                 AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-                // التأكد من عدم التكرار
-                MyPlant existing = db.plantDao().getPlantByName(name);
+                // التأكد من عدم التكرار لنفس المستخدم
+                MyPlant existing = db.plantDao().getPlantByName(name, userId);
                 if (existing != null) {
                     runOnUiThread(() -> {
                         Toast.makeText(this, getString(R.string.already_in_garden), Toast.LENGTH_SHORT).show();
@@ -100,11 +103,11 @@ public class PlantDetailActivity extends AppCompatActivity {
                     interval = 2;
                 }
                 
-                MyPlant myPlant = new MyPlant(name, category, interval, imageResId);
+                MyPlant myPlant = new MyPlant(userId, name, category, interval, imageResId);
                 db.plantDao().insert(myPlant);
                 
                 // جلب النسخة المخزنة لجدولة التنبيه
-                MyPlant savedPlant = db.plantDao().getPlantByName(name);
+                MyPlant savedPlant = db.plantDao().getPlantByName(name, userId);
                 if (savedPlant != null) {
                     ReminderHelper.scheduleWateringReminder(getApplicationContext(), savedPlant);
                 }
@@ -117,7 +120,6 @@ public class PlantDetailActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     findViewById(R.id.btn_add_to_garden).setEnabled(true);
                     Toast.makeText(this, "حدث خطأ أثناء الحفظ: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                    e.printStackTrace();
                 });
             }
         }).start();

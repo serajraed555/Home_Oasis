@@ -15,6 +15,7 @@ import com.google.firebase.auth.FirebaseAuth;
 public class AuthActivity extends AppCompatActivity {
 
     private FirebaseAuth mAuth;
+    private EditText etEmail, etPassword;
     private MaterialButton btnSubmit, btnGuest;
     private TextView btnModeLogin, btnModeRegister, tvForgotPassword;
     private ProgressBar progressBar;
@@ -110,7 +111,10 @@ public class AuthActivity extends AppCompatActivity {
                                     showLoading(false);
                         } else {
                             showLoading(false);
-            Toast.makeText(this, getString(R.string.auth_failed, error), Toast.LENGTH_LONG).show();
+                            String error = task.getException() != null ? task.getException().getMessage() : "Unknown error";
+                            Toast.makeText(this, getString(R.string.auth_failed, error), Toast.LENGTH_LONG).show();
+                        }
+                    });
         }
     }
 
@@ -143,6 +147,8 @@ public class AuthActivity extends AppCompatActivity {
                     } else {
                         // في حال فشل الفايربيس (مثلاً لا يوجد إنترنت)، نسمح له بالدخول كزائر أوفلاين
                         showLoading(false);
+                        Toast.makeText(this, getString(R.string.no_internet_ai), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.welcome_guest_msg, Toast.LENGTH_LONG).show();
                         goToDashboard();
                     }
                 });

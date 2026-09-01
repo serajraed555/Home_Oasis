@@ -15,7 +15,7 @@ public class BootReceiver extends BroadcastReceiver {
             // إعادة جدولة كافة المواعيد عند تشغيل الجهاز
             new Thread(() -> {
                 AppDatabase db = AppDatabase.getInstance(context);
-                List<MyPlant> myPlants = db.plantDao().getAllMyPlants();
+                List<MyPlant> myPlants = db.plantDao().getAllPlantsEver();
                 for (MyPlant plant : myPlants) {
                     ReminderHelper.scheduleWateringReminder(context, plant);
                 }

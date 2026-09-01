@@ -8,14 +8,20 @@
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/view_pager_onboarding"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_container" />
 
-    <!-- الطبقة السفلية للأزرار والمؤشر فوق المحتوى -->
+    <!-- الجزء السفلي المنفصل للأزرار -->
     <LinearLayout
+        android:id="@+id/bottom_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="32dp"
+        android:paddingHorizontal="32dp"
+        android:paddingBottom="40dp"
+        android:paddingTop="16dp"
+        android:background="@color/bg_main"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <me.relex.circleindicator.CircleIndicator3
@@ -23,7 +29,8 @@
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:layout_gravity="center"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="24dp"
+            app:ci_drawable="@color/primary_green" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_next_onboarding"
@@ -35,7 +42,7 @@
             android:textStyle="bold"
             app:backgroundTint="@color/primary_green"
             app:cornerRadius="32dp"
-            app:elevation="8dp" />
+            app:elevation="4dp" />
 
     </LinearLayout>
 

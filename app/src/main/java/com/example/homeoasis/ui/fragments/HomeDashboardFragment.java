@@ -1,5 +1,6 @@
 package com.example.homeoasis.ui.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -40,8 +41,12 @@ public class HomeDashboardFragment extends Fragment {
 
         binding.ivLogout.setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
-            getContext().getSharedPreferences("app_prefs", android.content.Context.MODE_PRIVATE).edit().putBoolean("is_guest", false).apply();
-            startActivity(new android.content.Intent(getActivity(), AuthActivity.class));
+            if (getContext() != null) {
+                getContext().getSharedPreferences("app_prefs", android.content.Context.MODE_PRIVATE).edit().putBoolean("is_guest", false).apply();
+            }
+            Intent intent = new Intent(getActivity(), AuthActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
             if (getActivity() != null) getActivity().finish();
         });
 
@@ -58,14 +63,20 @@ public class HomeDashboardFragment extends Fragment {
         
         new Thread(() -> {
             try {
+                FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+                String userId = (user != null) ? user.getUid() : "GUEST_USER";
+
                 AppDatabase db = AppDatabase.getInstance(getContext());
-                List<MyPlant> myPlants = db.plantDao().getAllMyPlants();
+                List<MyPlant> myPlants = db.plantDao().getAllMyPlants(userId);
                 if (getActivity() != null) {
                     getActivity().runOnUiThread(() -> {
                         if (myPlants != null) {
                             if (!myPlants.isEmpty()) {
                                 MyGardenAdapter adapter = new MyGardenAdapter(myPlants);
                                 binding.recyclerMyGarden.setAdapter(adapter);
+                            } else {
+                                // تنظيف القائمة إذا كان المستخدم جديداً وليس لديه نباتات
+                                binding.recyclerMyGarden.setAdapter(null);
                             }
                             binding.tvGardenSummary.setText(getString(R.string.garden_summary_format, myPlants.size()));
                         }
