@@ -1,56 +1,85 @@
-# Home Oasis 🌿 (واحة المنزل)
+# 🌿 Home Oasis | Smart Home Gardening
 
-**Home Oasis** هو تطبيق أندرويد متكامل يهدف إلى تبسيط تجربة الزراعة المنزلية للهواة والمبتدئين، ودمج التكنولوجيا الحديثة مع الطبيعة لتحقيق استدامة بيئية داخل المنازل.
+**Home Oasis** is an Android application designed to make home gardening easier for beginners and plant enthusiasts. It combines modern technology with nature to help users grow, monitor, and care for their plants.
 
----
-
-## 🚀 المميزات الرئيسية (Key Features)
-
-*   **طبيب النباتات الذكي (AI Plant Doctor):** نظام متقدم يعتمد على الذكاء الاصطناعي لتشخيص أمراض النباتات فوراً عبر الكاميرا وتقديم نصائح علاجية دقيقة.
-*   **حديقتي الشخصية (My Garden):** مساحة خاصة للمستخدم لإضافة نباتاته ومتابعة حالتها الصحية "نبض النبتة" بشكل لحظي.
-*   **نظام التنبيهات الذكي (Smart Watering Reminders):** جدولة آلية لمواعيد الري ترسل إشعارات تفاعلية حتى في حالة عدم الاتصال بالإنترنت أو إغلاق التطبيق.
-*   **دليل النباتات الشامل (Comprehensive Plant Guide):** قاعدة بيانات تحتوي على أكثر من 30 نبتة مع شرح مفصل لـ (طريقة الزراعة، الري، الشمس، ومواسم الزراعة).
-*   **مستشار المواسم (Season Advisor):** منطق برمج ذكي يحذر المستخدم عند محاولة زراعة نبتة في غير موسمها المثالي.
-*   **دعم الوضعين الفاتح والداكن (Light/Dark Mode):** تصميم UI/UX عصري يعتمد على نمط Glassmorphism متوافق تماماً مع إعدادات النظام.
+Developed as a graduation project at the University College of Applied Sciences (UCAS).
 
 ---
 
-## 🛠 التقنيات المستخدمة (Tech Stack)
+## 🚀 Key Features
 
-*   **اللغة البرمجية:** Java (Clean Code Architecture).
-*   **قاعدة البيانات المحلية:** Room Database (لضمان العمل Offline وسرعة الاستجابة).
-*   **إدارة المستخدمين:** Firebase Authentication (البريد الإلكتروني، الدخول كزائر).
-*   **الذكاء الاصطناعي:** OpenRouter API (إدماج نماذج GPT-4o-mini للرؤية الحاسوبية).
-*   **نظام التنبيهات:** AlarmManager & BroadcastReceivers (لضمان الدقة والاستمرارية بعد إعادة تشغيل الهاتف).
-*   **الشبكات:** OkHttp (لإدارة الاتصالات والبيانات الضخمة).
-*   **التصميم:** Material Design 3.
-
----
-
-## 📁 هيكلية المشروع (Project Structure)
-
-يتبع المشروع معايير **Clean Architecture** لسهولة الصيانة والتطوير:
-- `data`: إدارة البيانات المحلية (Room) وقاعدة البيانات الثابتة.
-- `model`: نماذج البيانات الكيانية.
-- `network`: إدارة الاتصال بالذكاء الاصطناعي.
-- `ui`: كافة الأنشطة والمقاطع والمحولات (Activities, Fragments, Adapters).
-- `receiver`: مستقبِلات النظام للعمليات الخلفية والتنبيهات.
+- **AI Plant Doctor:** Uses AI-powered image analysis to identify plant diseases and provide treatment recommendations.
+- **My Garden:** Allows users to add plants and monitor their health.
+- **Smart Watering Reminders:** Automatically schedules watering notifications, even when the app is closed or the device is offline.
+- **Plant Guide:** A comprehensive library of 30+ plants, including growing instructions, watering requirements, sunlight needs, and planting seasons.
+- **Season Advisor:** Helps users determine whether a plant is suitable for the current growing season.
+- **Offline Support:** Access essential plant information without an internet connection.
+- **Light & Dark Mode:** Modern interface with a Glassmorphism-inspired design.
 
 ---
 
-## ⚖️ إخلاء مسؤولية (AI Disclaimer)
-التطبيق يتضمن ميزة إخلاء مسؤولية توضح للمستخدم أن نتائج الذكاء الاصطناعي هي نتائج إرشادية تعليمية، مما يعكس الالتزام بأخلاقيات تطوير البرمجيات الذكية.
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Java | Primary programming language |
+| Android Studio | Android development environment |
+| Room Database | Local data storage |
+| Firebase Authentication | User authentication |
+| OpenRouter API | AI integration |
+| GPT-4o-mini | AI-powered image analysis |
+| OkHttp | Network requests and API communication |
+| AlarmManager | Scheduling watering reminders |
+| BroadcastReceivers | Background notifications |
+| Material Design 3 | User interface design |
 
 ---
 
-## 👨‍💻 إعداد الطالب
-سراج رائد حسن ابوعجوة -
+## 🏗️ Project Structure
 
-**مشروع تخرج - الكلية الجامعية للعلوم التطبيقية**
+The project follows a structured architecture to improve code organization and maintainability.
 
+- `data/` – Local data management and Room Database.
+- `model/` – Data models.
+- `network/` – API communication and AI integration.
+- `ui/` – Activities, Fragments, and Adapters.
+- `receiver/` – Background system events and notifications.
 
-صور من داخل التطبيق
+---
+
+## 📱 Screenshots
+
 <img width="721" height="405" alt="Screenshot 2026-12-15 153601" src="https://github.com/user-attachments/assets/98547a9a-41ee-4ce0-ab4e-c78b04542e99" />
 <img width="712" height="400" alt="Screenshot 2026-12-15 153620" src="https://github.com/user-attachments/assets/670a2178-e875-4a88-9733-ab9bd607794f" />
 <img width="717" height="400" alt="image" src="https://github.com/user-attachments/assets/fa30c196-dd76-4931-90d5-1010465dec19" />
+
+
+---
+
+## 🎓 Project Achievement
+
+**Graduation Project Grade: 94%**
+
+Developed by **Seraj Raed Hassan Abu Ajwa**.
+
+University College of Applied Sciences (UCAS).
+
+---
+
+## ⚠️ AI Disclaimer
+
+AI-generated plant diagnoses and treatment suggestions are intended for educational and informational purposes only. They should not replace professional agricultural advice.
+
+---
+
+## 👨‍💻 Developer
+
+**Seraj Abu Ajwa**
+
+Android Developer | Java | XML | REST APIs
+
+- GitHub: [@serajraed555](https://github.com/serajraed555)
+- LinkedIn: [Seraj Abu Ajwa](https://www.linkedin.com/in/seraj-abu-ajwa-899468186/)
+
+**Open to remote opportunities and freelance projects.**
 
