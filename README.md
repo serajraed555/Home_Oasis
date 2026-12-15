@@ -47,3 +47,10 @@
 سراج رائد حسن ابوعجوة -
 
 **مشروع تخرج - الكلية الجامعية للعلوم التطبيقية**
+
+
+صور من داخل التطبيق
+<img width="721" height="405" alt="Screenshot 2026-12-15 153601" src="https://github.com/user-attachments/assets/98547a9a-41ee-4ce0-ab4e-c78b04542e99" />
+<img width="712" height="400" alt="Screenshot 2026-12-15 153620" src="https://github.com/user-attachments/assets/670a2178-e875-4a88-9733-ab9bd607794f" />
+<img width="717" height="400" alt="image" src="https://github.com/user-attachments/assets/fa30c196-dd76-4931-90d5-1010465dec19" />
+
