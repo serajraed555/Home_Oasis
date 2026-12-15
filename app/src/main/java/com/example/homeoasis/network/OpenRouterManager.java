@@ -12,7 +12,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 public class OpenRouterManager {
-    private static final String API_KEY = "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";
+    private static final String API_KEY = "";
 
     public String analyzePlant(Context context, Bitmap bitmap) {
         try {
